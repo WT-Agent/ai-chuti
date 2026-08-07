@@ -2,10 +2,10 @@
   <section class="nomads-showcase-section">
     <div class="showcase-header">
       <div class="header-left">
-        <h2 class="showcase-title">智能出题与组卷考题实战模板库</h2>
-        <p class="showcase-subtitle">精选选择题组、填空题、主观论述与期末套卷，点击“一键套用”快速命题</p>
+        <h2 class="showcase-title">实战案例与模板库 (Nomads Showcase)</h2>
+        <p class="showcase-subtitle">精选高频实战场景，点击“一键套用”快速生成高质量结果</p>
       </div>
-      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个命题出题模板</span>
+      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个实战模板</span>
     </div>
 
     <div class="showcase-grid">
@@ -16,7 +16,7 @@
       >
         <div class="card-header">
           <span class="scenario-tag">{{ item.tag }}</span>
-          <span class="usage-count">{{ item.usageCount }} 次命题</span>
+          <span class="usage-count">{{ item.usageCount }} 次应用</span>
         </div>
 
         <div class="card-content">
@@ -41,8 +41,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+const props = defineProps<{
+  appTitle?: string;
+  isImage?: boolean;
+}>();
+
 const emit = defineEmits<{
-  (e: 'apply-template', payload: { prompt: string; questionType?: string; educationLevel?: string }): void;
+  (e: 'apply-template', payload: { prompt: string; style?: string }): void;
 }>();
 
 export interface ShowcaseItem {
@@ -50,73 +55,105 @@ export interface ShowcaseItem {
   tag: string;
   title: string;
   prompt: string;
-  questionType?: string;
-  educationLevel?: string;
+  style?: string;
   usageCount: string;
 }
 
-const showcaseItems = computed<ShowcaseItem[]>(() => [
-  {
-    id: 'chuti-1',
-    tag: '高考物理',
-    title: '牛顿运动定律与受力分析选择题组',
-    prompt: '为高中高考物理命制 5 道单选与 3 道多选题，考查斜面传送带受力分析与牛顿第二定律，含干扰项分析。',
-    questionType: '标准单项与多项选择题组',
-    educationLevel: '高中高考',
-    usageCount: '58.4k'
-  },
-  {
-    id: 'chuti-2',
-    tag: '中考语文',
-    title: '初中语文文言文对比阅读主观大题',
-    prompt: '选取两段初中课内外文言文进行对比阅读命题，设计实词解释、句子翻译及主题思想对比分析，拆解踩分要点。',
-    questionType: '阅读理解与综合主观论述题',
-    educationLevel: '初中中考',
-    usageCount: '49.1k'
-  },
-  {
-    id: 'chuti-3',
-    tag: '大学期末',
-    title: '计算机数据结构二叉树与图算法套卷',
-    prompt: '命制大学计算机专业《数据结构》期末测试卷，涵盖二叉树遍历填空、哈夫曼树构造计算题及 Dijkstra 算法手写题。',
-    questionType: '单元/期末综合测验套卷',
-    educationLevel: '大学本科/考研',
-    usageCount: '41.8k'
-  },
-  {
-    id: 'chuti-4',
-    tag: '小学数学',
-    title: '五年级分数乘除法易错应用填空题',
-    prompt: '针对小学五年级数学分数的再认识与乘除法，设计 8 道梯度填空题，突出单位 1 的确定与易错陷阱解析。',
-    questionType: '填空题与名词解释大纲',
-    educationLevel: '小学阶段',
-    usageCount: '63.2k'
-  },
-  {
-    id: 'chuti-5',
-    tag: '教资考证',
-    title: '教师资格证教育心理学案例分析大题',
-    prompt: '命制一道教师资格证笔试教育心理学案例分析大题，给出课堂学生行为冲突情境，要求结合动机理论拆解答题点。',
-    questionType: '阅读理解与综合主观论述题',
-    educationLevel: '职业资格考证',
-    usageCount: '37.9k'
-  },
-  {
-    id: 'chuti-6',
-    tag: '考研英语',
-    title: '考研英语一长难句翻译与阅读选项陷阱',
-    prompt: '抽取学术文章长难句命制翻译题，并设计一道阅读理解细节推断题，详细拆解同义替换与偷换概念干扰项。',
-    questionType: '标准单项与多项选择题组',
-    educationLevel: '大学本科/考研',
-    usageCount: '52.6k'
+// 模拟实战案例数据库（支持根据文本/图像类及应用主题切换）
+const showcaseItems = computed<ShowcaseItem[]>(() => {
+  if (props.isImage) {
+    return [
+      {
+        id: 'img-1',
+        tag: '写真肖像',
+        title: '商务精英形象照',
+        prompt: '高端写字楼背景，身穿深蓝色西装，眼神自信专注，赛博朋克光影效果',
+        style: '<photography>',
+        usageCount: '18.5k'
+      },
+      {
+        id: 'img-2',
+        tag: '概念插画',
+        title: '未来科幻城市海报',
+        prompt: '霓虹灯光的赛博朋克立体城市，飞行汽车，高品质概念插画，8k分辨率',
+        style: '<illustration>',
+        usageCount: '24.1k'
+      },
+      {
+        id: 'img-3',
+        tag: '二次元动漫',
+        title: '日系国潮动漫角色',
+        prompt: '穿着现代汉服的国风少年，手持纸伞，水彩漫感，唯美光感与柔光滤镜',
+        style: '<anime>',
+        usageCount: '15.9k'
+      },
+      {
+        id: 'img-4',
+        tag: '水彩艺术',
+        title: '治愈系自然风景画',
+        prompt: '晨雾中的森林湖泊，阳光穿透树林，水彩渐变质感，温馨治愈风格',
+        style: '<watercolor>',
+        usageCount: '12.3k'
+      }
+    ];
+  } else {
+    return [
+      {
+        id: 'text-1',
+        tag: '职场总结',
+        title: '周报 OKR 成果提炼',
+        prompt: '本周完成了核心模块优化与线上异常排查，请帮我梳理为具备量化指标的 OKR 汇报文案',
+        style: '专业干练，结果导向',
+        usageCount: '32.8k'
+      },
+      {
+        id: 'text-2',
+        tag: '高情商沟通',
+        title: '拒绝不合理加班话术',
+        prompt: '领导在周末突然布置非紧急任务，如何高情商、委婉且有理有据地推迟到工作日处理？',
+        style: '高情商，委婉，有情调',
+        usageCount: '28.4k'
+      },
+      {
+        id: 'text-3',
+        tag: '短视频文案',
+        title: '知识干货吸睛开头',
+        prompt: '准备制作一条关于高效学习法的短视频，设计 3 个能在前 3 秒留住用户的爆款口播开头',
+        style: '专业干练，结果导向',
+        usageCount: '45.1k'
+      },
+      {
+        id: 'text-4',
+        tag: '商务公文',
+        title: '跨部门协同申请函',
+        prompt: '因项目上线需要研发部门配合联调，撰写一份正式、严谨且明确时间节点的协同申请书',
+        style: '专业干练，结果导向',
+        usageCount: '19.7k'
+      },
+      {
+        id: 'text-5',
+        tag: '小红书种草',
+        title: '实战干货笔记排版',
+        prompt: '分享 5 个提升日常工作效率的文字工具，语言亲切，搭配吸引人的标题与 Emoji 排版',
+        style: '高情商，委婉，有情调',
+        usageCount: '36.2k'
+      },
+      {
+        id: 'text-6',
+        tag: '学术润色',
+        title: '论文摘要与结论重构',
+        prompt: '将以下粗糙的研究结论重写为学术规范、逻辑严密且无语法语病的论文摘要总结',
+        style: '专业干练，结果导向',
+        usageCount: '22.0k'
+      }
+    ];
   }
-]);
+});
 
 function applyTemplate(item: ShowcaseItem) {
   emit('apply-template', {
     prompt: item.prompt,
-    questionType: item.questionType,
-    educationLevel: item.educationLevel
+    style: item.style
   });
 }
 </script>
